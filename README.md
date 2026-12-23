@@ -79,6 +79,19 @@
 
 ---
 
+## Unduh & Pasang APK (Android)
+
+File APK rilis yang siap dipasang di perangkat Android tersedia langsung di repository:
+
+- **Unduh APK:** [RBF_Edu.apk](release/RBF_Edu.apk) (Android Universal Release)
+
+**Cara pemasangan di HP Android:**
+1. Unduh file `RBF_Edu.apk` dari tautan di atas (klik **View raw** / **Download** di GitHub).
+2. Buka file APK yang sudah terunduh, lalu izinkan pemasangan dari sumber tidak dikenal (*Install unknown apps*) jika diminta.
+3. Setelah terpasang, buka aplikasi dan langsung masuk menggunakan **Akun Uji (Demo)** di bawah atau daftar akun baru.
+
+---
+
 ## Akun Uji (Demo)
 
 Aplikasi menyediakan akun demo bawaan yang langsung bisa digunakan untuk login tanpa mendaftar (berfungsi baik saat online maupun offline):
