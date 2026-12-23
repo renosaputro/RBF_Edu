@@ -79,6 +79,18 @@
 
 ---
 
+## Akun Uji (Demo)
+
+Aplikasi menyediakan akun demo bawaan yang langsung bisa digunakan untuk login tanpa mendaftar (berfungsi baik saat online maupun offline):
+
+| Field | Nilai |
+| --- | --- |
+| **Email** | `demo@rbfedu.id` |
+| **Kata Sandi** | `demo1234` |
+| **Jenjang Default** | SMA · Kelas 11 |
+
+---
+
 ## Cara Menjalankan Aplikasi
 
 ### 1. Prasyarat

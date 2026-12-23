@@ -1451,4 +1451,19 @@ void main() {
     final remaining = await repo.getDownloadedLessons(userId: 'local');
     expect(remaining.length, 2);
   });
+
+  test('Built-in demo account logs in cleanly without registration', () async {
+    SharedPreferences.setMockInitialValues({});
+    final authRepo = AuthRepository();
+    final demo = await authRepo.login(
+      email: AuthRepository.demoEmail,
+      password: AuthRepository.demoPassword,
+    );
+    expect(demo.uid, AuthRepository.demoUid);
+    expect(demo.email, 'demo@rbfedu.id');
+    expect(demo.emailVerified, isTrue);
+
+    final current = await authRepo.restoreSession();
+    expect(current?.uid, AuthRepository.demoUid);
+  });
 }

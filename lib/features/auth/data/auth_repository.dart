@@ -20,6 +20,10 @@ class EmailNotVerifiedException implements Exception {
 }
 
 class AuthRepository {
+  static const String demoEmail = 'demo@rbfedu.id';
+  static const String demoPassword = 'demo1234';
+  static const String demoUid = 'demo_rbf_edu_user';
+
   final _uuid = const Uuid();
 
   static bool isTransientFirebaseAuthError(FirebaseAuthException e) {
@@ -246,6 +250,32 @@ class AuthRepository {
     required String password,
   }) async {
     final cleanEmail = email.trim().toLowerCase();
+    if (cleanEmail == demoEmail && password == demoPassword) {
+      final cachedUsers = await _readUsersMap();
+      UserModel demoUser;
+      if (cachedUsers.containsKey(demoUid)) {
+        demoUser =
+            UserModel.fromMap(cachedUsers[demoUid] as Map<String, dynamic>);
+      } else {
+        demoUser = UserModel(
+          uid: demoUid,
+          name: 'Akun Demo RBF Edu',
+          email: demoEmail,
+          jenjang: 'SMA',
+          kelas: 11,
+          schoolName: 'SMA Negeri 1 Bandar Lampung',
+          city: 'Bandar Lampung',
+          learningGoal: 'Belajar mandiri dan persiapan ujian',
+          emailVerified: true,
+          createdAt: DateTime(2026, 1, 1),
+        );
+      }
+      await _saveUserToCache(demoUser);
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(AppConstants.prefCurrentUserId, demoUser.uid);
+      return demoUser;
+    }
+
     final mysql = MysqlApiService.instance;
     final fbAuth = FirebaseService.instance.auth;
     final firestore = FirebaseService.instance.firestore;
