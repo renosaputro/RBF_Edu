@@ -1,0 +1,9 @@
+name = "belajarku-ai-tutor"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Deploy 100% gratis di Cloudflare Workers (Free Plan: 100.000 request/hari, tanpa kartu kredit):
+# 1. npm install -g wrangler
+# 2. wrangler login
+# 3. wrangler secret put GEMINI_API_KEY   (isi API Key gratis dari Google AI Studio: https://aistudio.google.com)
+# 4. wrangler deploy

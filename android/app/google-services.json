@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "392252842842",
+    "project_id": "belajarku-1f32f",
+    "storage_bucket": "belajarku-1f32f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:392252842842:android:3fcc3df030177ad0428963",
+        "android_client_info": {
+          "package_name": "com.example.belajarku"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyANxQ4OBBIsHD3--_8x8zaJrqf0zd9ImPA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

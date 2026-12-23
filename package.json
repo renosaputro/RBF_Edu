@@ -1,0 +1,15 @@
+{
+  "name": "rbf-edu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Launcher satu perintah untuk RBF Edu (Flutter + MySQL API + AI Tutor)",
+  "scripts": {
+    "start": "node scripts/run_all.js",
+    "dev": "node scripts/run_all.js",
+    "usb": "node scripts/run_all.js --mode=usb",
+    "emu": "node scripts/run_all.js --mode=emu",
+    "api": "node backend/mysql-api/server.js",
+    "build:apk": "node scripts/run_all.js --mode=apk",
+    "test": "flutter test"
+  }
+}

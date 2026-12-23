@@ -1,0 +1,64 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Kurikulum publik: hanya bisa dibaca oleh siswa yang login, tidak bisa diubah dari klien
+    match /subjects/{subjectId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    match /lessons/{lessonId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    match /quizzes/{quizId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    // Data pribadi siswa: hanya pemilik akun yang bisa baca & tulis
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && request.resource.data.uid == userId
+        && request.resource.data.jenjang in ['SD', 'SMP', 'SMA']
+        && request.resource.data.kelas is int
+        && request.resource.data.kelas >= 1
+        && request.resource.data.kelas <= 12;
+      allow update: if isOwner(userId)
+        && request.resource.data.uid == userId;
+      allow delete: if false;
+
+      match /quizAttempts/{attemptId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.score is int
+          && request.resource.data.score >= 0
+          && request.resource.data.score <= 100;
+        allow delete: if isOwner(userId);
+      }
+
+      match /lessonProgress/{lessonId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /bookmarks/{lessonId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /chatHistory/{messageId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+  }
+}

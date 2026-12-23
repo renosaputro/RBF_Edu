@@ -1,0 +1,51 @@
+name: belajarku
+description: "RBF Edu - Raih Bintang, Fokus Belajar. Aplikasi pembelajaran digital interaktif untuk siswa SD, SMP, dan SMA."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # State Management & Navigation
+  flutter_riverpod: ^2.6.1
+  go_router: ^14.8.1
+
+  # Firebase Integration (Spark / Free Plan)
+  firebase_core: ^3.13.0
+  firebase_auth: ^5.5.2
+  cloud_firestore: ^5.6.6
+
+  # HTTP Client untuk AI Proxy Gratis (Cloudflare Workers / Vercel / Render)
+  http: ^1.3.0
+
+  # Local Cache & Connectivity (Offline-ready tanpa SQLite)
+  shared_preferences: ^2.5.2
+  connectivity_plus: ^6.1.3
+
+  # UI, Fonts & Math Rendering
+  google_fonts: ^6.2.1
+  flutter_math_fork: ^0.7.3
+
+  # Camera, Image Crop & OCR
+  image_picker: ^1.1.2
+  image_cropper: ^14.0.0
+  google_mlkit_text_recognition: ^0.14.0
+
+  # Utilities
+  intl: ^0.20.2
+  uuid: ^4.5.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
